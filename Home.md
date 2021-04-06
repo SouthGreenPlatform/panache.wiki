@@ -1,8 +1,25 @@
-#Welcome to the panache wiki!
+# Welcome to the panache wiki!
 
-Unfortunately the documentation is not ready yet... :/
-If you have any question, I will be more than happy to answer it directly, through mail or Slack if you are coming from the Vizbi conferences.
+The documentation is still in progress... 
+If you have any question, we will be more than happy to answer it directly.
 
-I am working hard to provide the basis of documentation in the next few days!
 
-Eloi
+## Input formats
+
+### PAV and CNV
+
+Panache uses a TSV file that extends BED format to allow the insertion of new information such as a presence absence matrix and functional categories. In practice, this is a 8 tabular column that stores start and stop positions of the chromosome blocks with presence/absence matrix (1/0) computed block similarity(optional),  functional category (optional).
+
+Chrom | Start | Stop | Similar Blocks | Function | A | B | C 
+--- | --- | ---| --- | --- | --- | --- | ---
+chr1 | 56 | 78 | chr1:56:78; chr2:74:96 | GO:0009819 | 0 | 0 | 1
+chr1 | 210 | 356 | - | - | 1 | 0 | 1
+chr2 | 500| 4569| chr4:120:133| - | 1 | 1 | 1
+
+### Gene annotation
+
+Panache accepts a classical GFF3 format with gene structural annotation. 
+
+### Gene Graph
+
+In the case you have a graph dataset at GFA, Graph can be linearized with [BioGraph](https://github.com/nguyetdang/BioGraph.jl)
