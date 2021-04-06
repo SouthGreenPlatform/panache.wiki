@@ -12,7 +12,7 @@ Panache uses a TSV file that extends BED format to allow the insertion of new in
 
 Chrom | Start | Stop | Similar Blocks | Function | A | B | C 
 --- | --- | ---| --- | --- | --- | --- | ---
-chr1 | 56 | 78 | chr1:56:78; chr2:74:96 | GO:0009819 | 0 | 0 | 1
+chr1 | 56 | 78 | chr2:74:96 | GO:0009819 | 0 | 0 | 1
 chr1 | 210 | 356 | - | - | 1 | 0 | 1
 chr2 | 500| 4569| chr4:120:133| - | 1 | 1 | 1
 
