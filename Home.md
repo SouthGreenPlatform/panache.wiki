@@ -20,6 +20,6 @@ chr2 | 500| 4569| chr4:120:133| - | 1 | 1 | 1
 
 Panache accepts a classical GFF3 format with gene structural annotation. 
 
-### Gene Graph
+### Pangenome Graph
 
 In the case you have a graph dataset at GFA, Graph can be linearized with [BioGraph](https://github.com/nguyetdang/BioGraph.jl)
