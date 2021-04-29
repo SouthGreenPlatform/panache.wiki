@@ -129,7 +129,8 @@ will have the same display than
 
 # Functional annotation file - .gff
 
-(Coming Soon)
+Once a presence absence file is loaded, one may add a companion file of annotations in [GFF3 format](https://m.ensembl.org/info/website/upload/gff3.html), provided that both files are based on the same linear coordinate system.
+All genes will be extracted and visible as [Annotation Cards](https://github.com/SouthGreenPlatform/panache/wiki/Functionalities#annotation-cards) in the main display, showing their strand, exons and functions if any.
 
 # Newick tree - .nwk, .tree ...
 
