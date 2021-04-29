@@ -117,7 +117,9 @@ These columns give the presence/absence status of a given feature for every geno
 | 1     | 1     | 1     |
 | 0     | 0     | 0     |
 | 0     | 0     | 1     |
+
 will have the same display than
+
 |       Geno1       | Geno2 |    Geno3     |
 |:------------------|:------|:-------------|
 | 0                 | 3     | 7            |
