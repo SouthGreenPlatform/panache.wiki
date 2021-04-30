@@ -1,5 +1,9 @@
 Here you will find what are the requested and optional files taken into account by Panache, as well as information on how to format them.
 
+- [Pangenome File - .tsv, .pav ...](#pangenome-file---tsv-pav-)
+- [Functional annotation file - .gff](#functional-annotation-file---gff)
+- [Newick tree - .nwk, .tree ...](#newick-tree---nwk-tree-)
+
 # Pangenome File - .tsv, .pav ...
 
 ## Syntax example
@@ -23,6 +27,9 @@ Panache's main input file is a *tsv* (*Tab Separated Values*) file that combines
 
 ## Header
 
+<details><summary>Show...</summary>
+<p>
+
 The first line of the file, and the **only one starting with a `#` character**.
 The header row of is very specific and **must always start with these exact column names, case-specific**:
 
@@ -40,8 +47,13 @@ Added to these columns are the genome names used for comparison. There can be as
 
 Digit as first character for a column name should be avoided, as well as unusual characters (`.`, `é`, `?`, `/` and so on).
 
+</p>
+</details>
 
 ## #Chromosome
+
+<details><summary>Show...</summary>
+<p>
 
 `MANDATORY VALUE` - As in a BED file, a string with the name of the chromosome where the feature/pangenomic block was found. It is recommended to put all unmapped blocks within a single ChrUnknown instead of keeping them indivdually. Example of possible syntaxes:
 
@@ -55,12 +67,23 @@ Digit as first character for a column name should be avoided, as well as unusual
 
 **Please do notice that different syntaxes will be considered to be different chromosomes.** `Chr1` and `Chr01` will *not* be merged as a single chromosome within Panache.
 
+</p>
+</details>
+
 ## FeatureStart
+
+<details><summary>Show...</summary>
+<p>
 
 `MANDATORY VALUE` - Number giving the starting position of the feature on the chosen linear coordinate system. **Origin is at 0.**
 
+</p>
+</details>
+
 ## FeatureStop
 
+<details><summary>Show...</summary>
+<p>
 `MANDATORY VALUE` - Same as FeatureStart, but for the end position. It is the first position that does not belong to the feature anymore, meaning that a FeatureStop could have the same value than a FeatureStart in another block. Examples:
 
 | FeatureStart | FeatureStop |
@@ -69,7 +92,13 @@ Digit as first character for a column name should be avoided, as well as unusual
 | 1030         | 2250        |
 | 80001        | 80503       |
 
+</p>
+</details>
+
 ## Sequence_IUPAC_Plus
+
+<details><summary>Show...</summary>
+<p>
 
 `.` per default. Not used yet, was planned to store a block's sequence. Can be any String. Examples:
 
@@ -80,7 +109,13 @@ Digit as first character for a column name should be avoided, as well as unusual
 | NNAGcgTTATT         |
 | ATGCCnAAAWGc        |
 
+</p>
+</details>
+
 ## SimilarBlocks
+
+<details><summary>Show...</summary>
+<p>
 
 `.` per default. Can store information of similarities (duplication...) by listing related blocks from somewhere else in the pangenome. **IDs and coordinates of *all* related blocks should be written, including the current one**. These IDs follow this pattern : `chromosomeNameA:startPositionA:endPositionA;chromosomeNameB:startPositionB:endPositionB`. Data from a same block are separated with a `:` while related blocks are separated with `;`. Examples:
 
@@ -91,7 +126,13 @@ Digit as first character for a column name should be avoided, as well as unusual
 | ...          |
 | chr3         | 82           | 209         | ... | chr1:156:283;chr3:82:209 | <--This is the feature similar to the one in chr1:156:283         |
 
+</p>
+</details>
+
 ## Function
+
+<details><summary>Show...</summary>
+<p>
 
 `.` per default. Numbers can be use to pair blocks with similar function, coloring them accordingly in the presence absence matrix. It does not accept standard format yet (for instance GO terms *cannot be used*) but only integers. When all blocks have the same value (all as `.` or with the same number), a rainbow color scale will be applied depending on the position instead. **It is advised not to mix `.` and numbers**, prefer using numbers only. Example :
 
@@ -107,7 +148,14 @@ Digit as first character for a column name should be avoided, as well as unusual
 | 0        |                                                |
 | 0        |                                                |
 
+</p>
+</details>
+
 ## Genome columns
+
+<details><summary>Show...</summary>
+<p>
+
 
 These columns give the presence/absence status of a given feature for every genome. An absence is always encoded as a `0` in the matrix. Presence can be encoded as `1` or any positive integer, or even a gene name. Proportions (float numbers between 0 and 1) are not recommended, as this field is directly linked to the opacity of shown blocks. Examples:
 
@@ -128,6 +176,9 @@ will have the same display than
 | 0                 | 0     | UK           |
 
 **CAUTION : In this current configuration blocks marked as `UK`, `NA` or other will be counted as a presence.**
+
+</p>
+</details>
 
 # Functional annotation file - .gff
 
