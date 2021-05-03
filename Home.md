@@ -24,20 +24,6 @@ Panache accepts a classical GFF3 format with gene structural annotation.
 
 In the case you have a graph dataset at GFA, Graph can be linearized with [BioGraph](https://github.com/nguyetdang/BioGraph.jl)
 
-## Features description
-
-### Adjusting Core/dispensable ratio 
-
-TBD
-
-### Hollow area finder
-
-Panache proposes a way to scan automatically a (pan)chromosome to find gaps of N (integer) consecutive block(s) that may be absent in a set of N individuals (ratio between 0 and 1). Parameters can be fine tuned and are calculated on the fly, updating the number of found areas. Left and right arrows enable users to jump from one area to another.
-
-### Gene annotation cards
-
-If a GFF file has been provided, dot (or square) appears in the interface and are clique to display gene structure and annotation in a popup.
-
 ## Website integration 
 
 Panache relies fully on javascript and once deployed on a server, it can be embedded easily in a existing application using an iframe. 
