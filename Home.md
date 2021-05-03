@@ -9,6 +9,7 @@ The documentation is still in progress... but do not panic! If you have any ques
 
 Panache uses a TSV file that extends BED format to allow the insertion of new information such as a presence absence matrix and functional categories. In practice, this is a 8 tabular column that stores start and stop positions of the chromosome blocks with presence/absence matrix (1/0) computed block similarity(optional),  functional category (optional).
 
+*Following table is meant as an example, actual files can be find in the `public` folder, and detailed information are available in the [Files and Formats](https://github.com/SouthGreenPlatform/panache/wiki/Files-&-formats) section of the wiki*
 Chrom | Start | Stop | Similar Blocks | Function | A | B | C 
 --- | --- | ---| --- | --- | --- | --- | ---
 chr1 | 56 | 78 | chr2:74:96 | GO:0009819 | 0 | 0 | 1
