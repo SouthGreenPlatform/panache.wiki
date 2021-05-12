@@ -13,7 +13,7 @@
 
 # 1 - File Loaders
 
-More coming soon...
+Here you can load your data. Panache currently support three types of file : [Presence Absence matrices](https://github.com/SouthGreenPlatform/panache/wiki/Files-&-formats#syntax-example), annotation files in [gff3 format](https://m.ensembl.org/info/website/upload/gff3.html), and [Newick trees](https://evolution.genetics.washington.edu/phylip/newicktree.html). For more information on how to format these input files, make sure to check our [Files & formats section](https://github.com/SouthGreenPlatform/panache/wiki/Files-&-formats).
 
 # 2 - Choice of Chromosome
 
