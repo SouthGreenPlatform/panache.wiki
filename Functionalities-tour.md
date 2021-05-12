@@ -1,14 +1,64 @@
+![Numbered overview of features available within Panache](images/FullView_small.png?raw=true "Numbered overview of functionalities")
+
+- [1 - File Loaders](#1---file-loaders)
+- [2 - Choice of Chromosome](#2---choice-of-chromosome)
+- [3 - Core Genome Threshold](#3---core-genome-threshold)
+- [4 - Zoom Level](#4---zoom-level)
+- [5 - Hollow Area Finder](#5---hollow-area-finder)
+- [6 - Navigation Miniature](#6---navigation-miniature)
+- [7 - Annotation Cards](#7---annotation-cards)
+- [8 - Presence Absence Variation Matrix](#8---presence-absence-variation-matrix)
+- [9 - Information Tracks](#9---information-tracks)
+- [10 - Similarities Repartition Tracks](#10---similarities-repartition-tracks)
+
+# 1 - File Loaders
+
+More coming soon...
+
+# 2 - Choice of Chromosome
+
+More coming soon...
+
+# 3 - Core Genome Threshold
+
+More coming soon...
+
 ![Snapshot of the slider used to color core and dispensable genomes depending on a threshold value](images/CoreThreshold_small.png?raw=true "Slider for choosing the threshold applied to core genome categorization")
+
+# 4 - Zoom Level
+
+More coming soon...
+
+# 5 - Hollow Area Finder
+
+More coming soon...
 
 ![Snapshot of the Hollow Area Finder option panel](images/HAF_small.png?raw=true "Hollow Area Finder option panel")
 
+# 6 - Navigation Miniature
+
+More coming soon...
+
 ![Snapshot of the miniature displayed to summarize data and navigate through a chromosome](images/Miniature_small.png?raw=true "Miniature used to navigate")
+
+# 7 - Annotation Cards
+
+![Snapshot of an Annotation Card displayed on hovering the annotation track](images/AnnotationCard_small.png?raw=true "Example of an Annotation Card")
+
+Gff files of annotation can be loaded in addition to a presence absence data file. Gene annotations will be extracted and displayed as marks on a beeswarm plot on top of the [PAV matrix](#8---presence-absence-variation-matrix). These marks are centered on the coordinates of the corresponding genes, and display Annotation Cards when hovered. These cards show the gene name, strand, exons, functions (if any) and overlaps with other genes (if any).
+
+# 8 - Presence Absence Variation Matrix
+
+More coming soon...
 
 ![Snapshot of the organization of the presence absence matrix](images/PavMatrix_small.png?raw=true "Presence Absence Matrix for pangenomic blocks")
 
+# 9 - Information Tracks
+
+More coming soon...
+
 ![Snapshot of an information panel shown when hovering the middle tracks](images/TrackInfo_small.png?raw=true "Hoverable track of information")
 
-# Annotation Cards
+# 10 - Similarities Repartition Tracks
 
-
-![Snapshot of an Annotation Card displayed on hovering the annotation track](images/AnnotationCard_small.png?raw=true "Example of an Annotation Card")
+More coming soon...
