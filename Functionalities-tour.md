@@ -44,9 +44,10 @@ Coordinates of areas matching these criterias are stored and, explorable using t
 
 # 6 - Navigation Miniature
 
-More coming soon...
-
 ![Snapshot of the miniature displayed to summarize data and navigate through a chromosome](images/Miniature_small.png?raw=true "Miniature used to navigate")
+
+A miniature of the information for the whole (pan)chromosome is displayed on top of the screen. The Presence Absence Matrix is rendered as a histogram for readability.
+Navigation can be achieved by clicking on any region, and the display will update to show the selected area.
 
 # 7 - Annotation Cards
 
