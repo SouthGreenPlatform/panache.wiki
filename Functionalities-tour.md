@@ -65,9 +65,18 @@ Genomes are displayed on rows, and pangenomic blocks on columns. When a block is
 
 # 9 - Information Tracks
 
-More coming soon...
-
 ![Snapshot of an information panel shown when hovering the middle tracks](images/TrackInfo_small.png?raw=true "Hoverable track of information")
+
+Below the PAV matrix are three additional tracks of summary information, that provide details when hovered.
+
+*Core / variable status track*:
+Blocks identified as belonging to the *core* genome will be colored in orange, others in blue, according to the [choosen threshold](https://github.com/SouthGreenPlatform/panache/wiki/Functionalities-tour#3---core-genome-threshold). When hovered, it displays how many genomes have the selected block.
+
+*Position track*:
+Blocks are colored according to their position on the linear coordinate system, following a linear luminosity gradient. When hovered, it displays the exact start position of the selected block.
+
+*Repetition track*:
+Pangenomic blocks may be repeated in different places in the pangenome (and it may be [accessible information in your input file](https://github.com/SouthGreenPlatform/panache/wiki/Files-&-formats#similarblocks)). Blocks are colored with darker shades of green according to the number of repetitions. When hovered, it shows the exact number of repetitions. Details can be found [below](https://github.com/SouthGreenPlatform/panache/wiki/Functionalities-tour#10---similarities-repartition-tracks).
 
 # 10 - Similarities Repartition Tracks
 
