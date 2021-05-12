@@ -80,6 +80,6 @@ Pangenomic blocks may be repeated in different places in the pangenome (and it m
 
 # 10 - Similarities Repartition Tracks
 
-More coming soon...
-
 ![Snapshot of the tracks used to show the repartition of block repetitions within the pangenome](images/SimilarityBoxes_small.png?raw=true "Repartition details for block repetitions identified within the pangenome")
+
+When pangenomic blocks are repeated, they can appear in different (pan)chromosomes. These tracks keep tracks of where these repetitions occur for every block. For every (pan)chromosome represented as a line, a rectangle will be drawn if a repetition is found on it. Width and darkness are linked to the proportion of repetitions in a given (pan)chromosome compared to all repetitions found for the selected block.
