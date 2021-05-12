@@ -17,7 +17,7 @@ Here you can load your data. Panache currently support three types of file : [Pr
 
 # 2 - Choice of Chromosome
 
-More coming soon...
+Panache displays one (pan)chromosome at a time. Here you can choose which chromosome to display. For better performances it is advised to group contigs into one chromosome.
 
 # 3 - Core Genome Threshold
 
