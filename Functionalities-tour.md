@@ -80,10 +80,16 @@ Pangenomic blocks may be repeated in different places in the pangenome (and it m
 
 # 10 - Similarities Repartition Tracks
 
-![Snapshot of the tracks used to show the repartition of block repetitions within the pangenome](images/SimilarityBoxes_small.png?raw=true "Repartition details for block repetitions identified within the pangenome")
+![Snapshot of the tracks used to show the repartition of block repetitions within the pangenome](images/SimilarityBoxes_small_withLegends.png?raw=true "Repartition details for block repetitions identified within the pangenome")
 
-Pangenomic blocks can be repeated and appearing in different chromosomes. These section inform of where these repetitions occur for every block. For every (pan)chromosome represented as a line ('1', '2', '3' and '4' in the picture above), a rectangle will be drawn if a repetition is found on it : width and darkness are linked to the proportion of repetitions in a given (pan)chromosome compared to all repetitions found for the selected block.
+Pangenomic blocks can be repeated and appearing in different chromosomes. These section inform of where these repetitions occur for every block. For every (pan)chromosome represented as a line ('1', '2', '3' and '4' in the picture above), a rectangle will be drawn if a repetition is found on it: proportion of repetitions is encoded with both width and darkness. Here are a few examples:
 
-For instance, here the fourth block is present five times within the whole pangenome; two repetitions are found on chromosome '1', two on chromosome '2', one on chromosome '3', and none on chromosome '4'.
+Case 'A':
+- There are repetitions on all four chromosomes
+- Most of the repetitions are found in the chromosomes '1' and '3' in similar proportions; chromosomes '2' and '4' have about half this amount
+
+Case 'B':
+- There are repetitions on chromosomes '1', '2' and '3', but none on chromosome '4'
+- There are really few repetitions on chromosomes '2' and '3' compared to chromosome '1' which has about 3 times more repetitions
 
 **Note**: these repetitions must be present in the data provided as input, see the [File & formats section](https://github.com/SouthGreenPlatform/panache/wiki/Files-&-formats#similarblocks) for more details.
