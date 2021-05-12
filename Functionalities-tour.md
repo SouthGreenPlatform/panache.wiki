@@ -27,7 +27,8 @@ Core and variable (or 'dispensable') genomes categorizations varies between stud
 
 # 4 - Zoom Level
 
-More coming soon...
+Panache auto scales the visualization according to the mean size of the pangenomic blocks. At time this default zoom level may not be appropriate, here you can modify it on the fly.
+As of now it will only change the sizes on screen, and will not allow you to zoom in to the nucleotide level.
 
 # 5 - Hollow Area Finder
 
