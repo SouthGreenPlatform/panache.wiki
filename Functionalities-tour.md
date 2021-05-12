@@ -32,9 +32,15 @@ As of now it will only change the sizes on screen, and will not allow you to zoo
 
 # 5 - Hollow Area Finder
 
-More coming soon...
-
 ![Snapshot of the Hollow Area Finder option panel](images/HAF_small.png?raw=true "Hollow Area Finder option panel")
+
+The Hollow Area Finder (HAF for short) is a utility looking for zones with consecutive absence of blocks. It takes two parameters as input:
+- the *number* of consecutive blocks that should be absent
+- the *percentage* of genomes that should display consecutive absence in a given area
+
+Coordinates of areas matching these criterias are stored and, explorable using the navigation buttons at the bottom. If a consecutive absence is detected for a higher number of blocks, the area will automatically be expended. Matching areas are highlighted in bright yellow on the display, with brackets delimiting them.
+
+![Snapshot of Hollow Areas in banana](images/HollowAreas_small_withArrows.png?raw=true "Exemple of Hollow areas")
 
 # 6 - Navigation Miniature
 
