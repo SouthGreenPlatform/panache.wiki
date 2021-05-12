@@ -85,3 +85,5 @@ Pangenomic blocks may be repeated in different places in the pangenome (and it m
 When pangenomic blocks are repeated, they can appear in different (pan)chromosomes. These tracks keep tracks of where these repetitions occur for every block. For every (pan)chromosome represented as a line, a rectangle will be drawn if a repetition is found on it. Width and darkness are linked to the proportion of repetitions in a given (pan)chromosome compared to all repetitions found for the selected block.
 
 For instance, here the fourth block is present five times within the whole pangenome; two repetitions are found on chromosome '1', two on chromosome '2', one on chromosome '3', and none on chromosome '4'.
+
+**Note**: these repetitions must be present in the data provided as input, see the [File & formats section](https://github.com/SouthGreenPlatform/panache/wiki/Files-&-formats#similarblocks) for more details.
