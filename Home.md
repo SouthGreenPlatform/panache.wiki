@@ -1,3 +1,4 @@
+# User Guide
 
 Welcome to the PANgenome Analyzer with CHromosomal Exploration (PANACHE) wiki
 
