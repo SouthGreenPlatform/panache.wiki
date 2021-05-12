@@ -185,6 +185,10 @@ will have the same display than
 Once a presence absence file is loaded, one may add a companion file of annotations in [GFF3 format](https://m.ensembl.org/info/website/upload/gff3.html), provided that both files are based on the same linear coordinate system.
 All genes will be extracted and visible as [Annotation Cards](https://github.com/SouthGreenPlatform/panache/wiki/Functionalities-tour#annotation-cards) in the main display, showing their strand, exons and functions if any.
 
+# Pangenome Graph
+
+In the case you have a graph dataset at GFA, Graph can be linearized with [BioGraph](https://github.com/nguyetdang/BioGraph.jl)
+
 # Newick tree - .nwk, .tree ...
 
 (Coming Soon)
