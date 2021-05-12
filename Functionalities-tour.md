@@ -23,7 +23,7 @@ Panache displays one (pan)chromosome at a time. Here you can choose which chromo
 
 ![Snapshot of the slider used to color core and dispensable genomes depending on a threshold value](images/CoreThreshold_small.png?raw=true "Slider for choosing the threshold applied to core genome categorization")
 
-Core and variable (or 'dispensable') genomes categorizations varies between studies. Here you can choose which threshold to apply. Pangenomic blocks with a presence count higher than or equal to this threshold will be coloured on the fly in orange, and the others in blue.
+Core and variable (or 'dispensable') genomes categorizations varies between studies. Here you can choose which threshold to apply. Pangenomic blocks with a presence count higher than or equal to this threshold will be coloured on the fly in orange, and the others in blue in the dedicated [information track](https://github.com/SouthGreenPlatform/panache/wiki/Functionalities-tour#9---information-tracks).
 
 # 4 - Zoom Level
 
