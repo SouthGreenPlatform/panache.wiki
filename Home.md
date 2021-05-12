@@ -1,7 +1,6 @@
 # Welcome to the panache wiki!
 
-The documentation is still in progress... but do not panic! If you have any question, we will be more than happy to answer it directly.
-
+The documentation is still in progress... but do not panic! If you have any question, we will be more than happy to answer it directly. Detailed information are to be added as specific sections, make sure to check them.
 
 ## Input formats
 
