@@ -10,4 +10,4 @@ Gene-pangenome data of banana, from Rijzaani,H. et al. (2021) The pangenome of b
 
 # [medium|mini]FakeDataWithAllBlocks
 
-Fake data files built with the Python script panFakeFileMaker.py, available in the [companionScripts](https://github.com/SouthGreenPlatform/panache/tree/main/companionScripts) folder.
+Fake data files built with the Python script ```panFakeFileMaker.py```, available in the [companionScripts](https://github.com/SouthGreenPlatform/panache/tree/main/companionScripts) folder.
