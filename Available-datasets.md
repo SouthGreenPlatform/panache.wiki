@@ -1,4 +1,4 @@
-Files that can be used directly with Panache are available in the ```public``` folder.
+Files that can be used directly with Panache are available in the [public](https://github.com/SouthGreenPlatform/panache/tree/main/public) folder.
 
 # BrassicaNapusForPanache
 
