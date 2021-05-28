@@ -60,7 +60,7 @@ Gff files of annotation can be loaded in addition to a presence absence data fil
 
 ![Snapshot of the organization of the presence absence matrix](images/PavMatrix_small.png?raw=true "Presence Absence Matrix for pangenomic blocks")
 
-Genomes are displayed on rows, and pangenomic blocks on columns. When a block is present in a genome, a colored rectangle is drawn on screen, else it is kept empty. Colors are applied to differentiate columns, unless linked to a function in the [pav file](https://github.com/SouthGreenPlatform/panache/wiki/Files-&-formats#function).
+Genomes are displayed on rows, and pangenomic blocks on columns. When a block is present in a genome, a colored rectangle is drawn on screen, else it is kept empty. Colors are applied following a rainbow-like pattern to differentiate columns, unless functions are provided in the [pav file](https://github.com/SouthGreenPlatform/panache/wiki/Files-&-formats#function) (colors would then be applied depending on the category/value of the corresponding field).
 
 **Note**: When the matrix contain too may genomes, a slider can be found by hovering on the rightmost part, allowing to scroll through all the rows.
 
