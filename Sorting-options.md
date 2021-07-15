@@ -5,31 +5,28 @@ As of v1.0.0 Panache offers multiple sorting options for the genomes in the Pres
 Please find below their effects and recquirements.
 
 - [None](#none)
-- [Alphanumerical sort](#alphanumerical-sort)
+- [Alphanumerical](#alphanumerical)
+- [Reverse Alphanumerical](#reverse-alphanumerical)
 - [Phylogenetic tree sort](#phylogenetic-tree-sort)
 - [Gene presence/absence search sort](#gene-presenceabsence-search-sort)
 - [Local presence/absence pattern sort](#local-presenceabsence-pattern-sort)
 
-
-
 # None
-This first choice allow you to return the original order of the genome by charging a save 
-made when you uploaded the main file.
+Sorting option that returns genomes in their original order of appearance within the [pangenome file](https://github.com/SouthGreenPlatform/panache/wiki/Files-&-formats#pangenome-file---tsv-pav-).
 
+# Alphanumerical
+Offers an alphanumerical sort following certain criterias: 
 
-# Alphanumerical sort
-This first sort allow you to reorganise the order of the genome according to some rules : 
+- Case insensitive
+- Numbers first
+- Numeric sequences count as integers, ordered increasingly
 
-- All uppercase letters count as lowercase.
-- The number are priorise over the letters.
-- If a number starts with a zero, the zero is ignored.
-- All number sequence is count as a simple integer.
+Below is an exemple of these criterias in action:
 
-You can see the impact of those rules on the schema below :
+![Snapshot of example of the alphanumerical option in action](images/sort_alpha.png?raw=true "This would order genome names as follows: 'g0en1', 'gen5', 'GEN7', 'GEN08', 'gEn48'")
 
-![Snapshot of example of the alphanumerical sort in action](images/sort_alpha.png?raw=true "Schema of how the rules impact the genome order")
-
-You can also reverse this order by choosing the "Reverse alphanumerical" choice.
+# Reverse alphanumerical
+Same as the [Alphanumerical](#alphanumerical) option, but reversed.
 
 # Phylogenetic tree sort
 To have access to this sort you have to upload a newick file **(.nwk)** on Panache. You can get more information about this format on the [dedicated wikipedia page](https://en.wikipedia.org/wiki/Newick_format). This file must contain exactly the same genomes as the main file.
