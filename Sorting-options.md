@@ -7,8 +7,9 @@ Please find below their effects and recquirements.
 - [None](#none)
 - [Alphanumerical sort](#alphanumerical-sort)
 - [Phylogenetic tree sort](#phylogenetic-tree-sort)
-- [Gene presence/absence search sort](#gene-presence-absence-search-sort)
-- [Local presence/absence pattern sort](#local-presence/absence-pattern-sort)
+- [Gene presence/absence search sort](#gene-presenceabsence-search-sort)
+- [Local presence/absence pattern sort](#local-presenceabsence-pattern-sort)
+
 
 
 # None
