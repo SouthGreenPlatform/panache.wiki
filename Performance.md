@@ -1,6 +1,6 @@
 ## Display management
 
-The amount of blocks visible at any moment is depending on the zoom level, and users screen size. The zoom level defines a range of values for how much space a nucleotide should take in pixel, with a min and max values calculated with the following equation:
+From a representation point of view, there is no maximum number of genomes since only a small portion of the Presence/Absence matrix is visible at any given time, focusing on the summary information tracks that will always be visible. Actually, the amount of blocks visible at any moment is depending on the zoom level, and users screen size. The zoom level defines a range of values for how much space a nucleotide should take in pixel, with a min and max values calculated with the following equation:
 
 `minNtWidthInPixel = (displayWindowWidth * nbOfBlocksInCurrentChrom) / (maxNbOfBlocksToDisplay * lastNtOfChrom)`
 
