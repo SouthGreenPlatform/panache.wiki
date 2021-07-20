@@ -19,4 +19,4 @@ Panache does show some limits with regards to the size of the dataset. Currently
 
 To be more precise, we ran tests with simulated datasets of various sizes (number of genomes, chromosomes and blocks per chromosome) for a better assessment of their impact on loading times and delays for interactive tasks (navigation on the miniature, changing the chromosome on display). 
 
-From our tests, Panache was proved to be functional with about 200 individuals displaying 1000 blocks by chromosome (~5Mb) or 163 rice genome with 2983 blocks by chromosome (~13Mb).
+From our tests, Panache was proved to be functional with about 200 individuals displaying 1000 blocks by chromosome (~5Mb) or 163 rice genome with 2983 blocks by chromosome (~13Mb). Future developments will address this limitation. 
