@@ -54,7 +54,7 @@ Navigation can be achieved by clicking on any region, and the display will updat
 
 ![Snapshot of an Annotation Card displayed on hovering the annotation track](images/AnnotationCard_small.png?raw=true "Example of an Annotation Card")
 
-Gff files of annotation can be loaded in addition to a presence absence data file. Gene annotations will be extracted and displayed as marks on a beeswarm plot on top of the [PAV matrix](#8---presence-absence-variation-matrix). These marks are centered on the coordinates of the corresponding genes, and display Annotation Cards when hovered. These cards show the gene name, strand, exons, functions (if any) and overlaps with other genes (if any).
+Gff files of annotation can be loaded in addition to a presence absence data file. Gene annotations will be extracted and displayed as marks on a beeswarm plot (https://observablehq.com/@d3/beeswarm) on top of the [PAV matrix](#8---presence-absence-variation-matrix). These marks are centered on the coordinates of the corresponding genes, and display Annotation Cards when hovered. These cards show the gene name, strand, exons, functions (if any) and overlaps with other genes (if any).
 
 # 8 - Presence Absence Variation Matrix
 
