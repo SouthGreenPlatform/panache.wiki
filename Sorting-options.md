@@ -33,11 +33,11 @@ Same as the [Alphanumerical](#alphanumerical) option, but reversed.
 
 This option will order the genomes according to their positions in the provided hierarchical tree, following the pre-established clusters.
 
-![Snapshot the phylogenetic sort in action](images/sort_phylo_2.png?raw=true "Schema of the phylogenetic sort in action")
+![Snapshot the phylogenetic sort when applied](images/Sort_PhylogeneticTree.png?raw=true "Schema of the phylogenetic sort in action")
 
 The phylogenetic tree can be toggled on and off thanks to the "Display phylogenetic tree" button. Please note that it has to be toggled off if you wish to use another sorting order.
 
-![Snapshot of the phylogenetic tree display button](images/display_tree_screen.png?raw=true "Phylogenetic tree display button")
+![Snapshot of the phylogenetic tree display button](images/Sort_PhylogeneticTree_DisplayButton.png?raw=true "Phylogenetic tree display button")
 
 # Gene presence/absence search sort
 This sort require you to upload a functional annotation file **(.gff)** and it allow you to sort the genome in function of the genes that you want to be present 
