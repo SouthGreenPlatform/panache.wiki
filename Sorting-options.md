@@ -46,11 +46,9 @@ The phylogenetic tree can be toggled on and off thanks to the "Display phylogene
 
 When selected, it displays a search bar where the user can input the ID of a gene of their choice, from anywhere in the pangenome. A tag will be created for the gene, and the user can then toggle its desired status, between presence and absence.
 
-![Snapshot of gene search bar](images/gene_search_screen.PNG?raw=true "Gene search bar")
+![Snapshot of genes tags used with the banana demo file](images/Sort_GenePAV_Tags.png?raw=true "Each tag can be switched to present or absent, or removed on the fly.")
 
 Once all tags are choosen, the sort button will consider the tags as criterias and calculate a matching score for each genome. Genomes will be ordered from top to bottom based on their matching scores, best first.
-
-![Snapshot of genes tags used with the banana demo file](images/Sort_GenePAV_Tags.png?raw=true "Each tag can be switched to present or absent, or removed on the fly.")
 
 The scores are available within a tooltip by hovering the "Information about search" button once the sorting is completed.
 
