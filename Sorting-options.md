@@ -8,7 +8,7 @@ Please find below their effects and recquirements.
 - [Alphanumerical](#alphanumerical)
 - [Reverse Alphanumerical](#reverse-alphanumerical)
 - [Phylogenetic tree](#phylogenetic-tree)
-- [Gene presence/absence search sort](#gene-presenceabsence-search-sort)
+- [Gene presence/absence search](#gene-presenceabsence-search)
 - [Local presence/absence pattern sort](#local-presenceabsence-pattern-sort)
 
 # None
@@ -39,21 +39,22 @@ The phylogenetic tree can be toggled on and off thanks to the "Display phylogene
 
 ![Snapshot of the phylogenetic tree display button](images/Sort_PhylogeneticTree_DisplayButton.png?raw=true "Phylogenetic tree display button")
 
-# Gene presence/absence search sort
-This sort require you to upload a functional annotation file **(.gff)** and it allow you to sort the genome in function of the genes that you want to be present 
-or absent.
+# Gene presence/absence search
+**DISCLAIMER: for now, this sorting options only works when the pangenome file is built with the same genes that are annotated in the gff file. Further work will extend this sorting option to cases were blocks and annotations do not share their coordinates.**
 
-When the GFF file has been uploaded (you can get more information of this format in the [Files and Formats](https://github.com/SouthGreenPlatform/panache/wiki/Files-&-formats) section of the wiki), a new sorting 
-choice will be available in the button "Sort the tracks" and you will gain access to a search bar when you select it.
+*Only available when a [gff3 file](https://github.com/SouthGreenPlatform/panache/wiki/Files-&-formats#functional-annotation-file---gff) is uploaded.*
 
-This search bar allow you to search any gene present in the data. Once you find the gene that you wanted you can put it in filter by clicking on it.
-When a gene is in filter tou can change it presence status desired by clicking on the switch button. If there is more than one gene in filter you can start the sort with it.
+When selected, it displays a search bar where the user can input the ID of a gene of their choice, from anywhere in the pangenome. A tag will be created for the gene, and the user can then toggle its desired status, between presence and absence.
 
 ![Snapshot of gene search bar](images/gene_search_screen.PNG?raw=true "Gene search bar")
 
-The sort will compare for any gene in filter its presence status desired with its presence status in the genomes. If a genome don't have it and you looked for 
-an absence status then its score will increase by one. After that, the genomes ordered by increasing score.
+Once all tags are choosen, the sort button will consider the tags as criterias and calculate a matching score for each genome. Genomes will be ordered from top to bottom based on their matching scores, best first.
 
+![Snapshot of genes tags used with the banana demo file](images/Sort_GenePAV_Tags.png?raw=true "Each tag can be switched to present or absent, or removed on the fly.")
+
+The scores are available within a tooltip by hovering the "Information about search" button once the sorting is completed.
+
+![Snapshot the tooltip detailing the scores](images/Sort_GenePAV_ScoresDetail.png?raw=true "Matching scores for each genome are shown as percentage of correspondance, best first.")
 
 # Local presence/absence pattern sort
 This last sort allow you to select an area with a slider. Once the area selected suit your desires, you have to push the button "Sort by local pattern". 
