@@ -44,7 +44,7 @@ The phylogenetic tree can be toggled on and off thanks to the "Display phylogene
 
 *Only available when a [gff3 file](https://github.com/SouthGreenPlatform/panache/wiki/Files-&-formats#functional-annotation-file---gff) is uploaded.*
 
-When selected, it displays a search bar where the user can input the ID of a gene of their choice, from anywhere in the pangenome. A tag will be created for the gene, and the user can then toggle its desired status, between presence and absence.
+When selected, a search bar si made available through the "Choose gene" buttonn, where the user can input the ID of a gene of their choice from anywhere in the pangenome. A tag will be created for the gene, and the user can then toggle its desired status, between presence and absence.
 
 ![Snapshot of genes tags used with the banana demo file](images/Sort_GenePAV_Tags.png?raw=true "Each tag can be switched to present or absent, or removed on the fly.")
 
