@@ -9,12 +9,14 @@ Please find below their effects and recquirements.
 - [Reverse Alphanumerical](#reverse-alphanumerical)
 - [Phylogenetic tree](#phylogenetic-tree)
 - [Gene presence/absence search](#gene-presenceabsence-search)
-- [Local presence/absence pattern sort](#local-presenceabsence-pattern-sort)
+- [Local PAV pattern](#local-PAV-pattern)
 
 # None
+
 Sorting option that returns genomes in their original order of appearance within the [pangenome file](https://github.com/SouthGreenPlatform/panache/wiki/Files-&-formats#pangenome-file---tsv-pav-).
 
 # Alphanumerical
+
 Offers an alphanumerical sort following certain criterias: 
 
 - Case insensitive
@@ -26,9 +28,11 @@ Below is an exemple of these criterias in action:
 ![Snapshot of example of the alphanumerical option in action](images/sort_alpha.png?raw=true "This would order genome names as follows: 'g0en1', 'gen5', 'GEN7', 'GEN08', 'gEn48'")
 
 # Reverse alphanumerical
+
 Same as the [Alphanumerical](#alphanumerical) option, but reversed.
 
 # Phylogenetic tree
+
 *Only available when a [newick file **(.nwk)**](https://github.com/SouthGreenPlatform/panache/wiki/Files-&-formats#newick-tree---nwk-tree-) is uploaded.*
 
 This option will order the genomes according to their positions in the provided hierarchical tree, following the pre-established clusters.
@@ -40,6 +44,7 @@ The phylogenetic tree can be toggled on and off thanks to the "Display phylogene
 ![Snapshot of the phylogenetic tree display button](images/Sort_PhylogeneticTree_DisplayButton.png?raw=true "Phylogenetic tree display button")
 
 # Gene presence/absence search
+
 **DISCLAIMER: for now, this sorting options only works when the pangenome file is built with the same genes that are annotated in the gff file. Further work will extend this sorting option to cases were blocks and annotations do not share their coordinates.**
 
 *Only available when a [gff3 file](https://github.com/SouthGreenPlatform/panache/wiki/Files-&-formats#functional-annotation-file---gff) is uploaded.*
@@ -54,12 +59,14 @@ The scores are available within a tooltip by hovering the "Information about sea
 
 ![Snapshot the tooltip detailing the scores](images/Sort_GenePAV_ScoresDetail.png?raw=true "Matching scores for each genome are shown as percentage of correspondance, best first.")
 
-# Local presence/absence pattern sort
-This last sort allow you to select an area with a slider. Once the area selected suit your desires, you have to push the button "Sort by local pattern". 
-It will create a phylogeny between th genomes in function of the genes inside the selected area.
+# Local PAV pattern
 
-![Snapshot of slider button](images/sort_pattern_screen.png?raw=true "Slider button")
+Orders genomes with a Hierarchical Agglomerative Clustering (HAC) based on presence / absence motifs in a selected region. When chosen, a slider appears on screen and can be used to delimit the region for the calculation of the hierarchy.*
+Genomes will be grouped based on their similarities of succession of presence and absence within the selected region, and ordered accordingly on screen.
 
-Here's an exemple of how it works :
+![Before / After snapshot of a local PAV pattern sorting](images/Sort_LocalPAVPattern_BeforeAfter.png?raw=true "Genomes are reordered based on the motifs of presence absence within the delimited area.")
 
-![Snapshot of local presence/absence pattern sort](images/sort_pattern.png?raw=true "Local presence/absence pattern sort exemple")
+CAUTION: Only the blocks that are fully within the chosen range will be considered when clustering.
+
+Our HAC algorithm, implemented with the library [greenelab/hclust](https://github.com/greenelab/hclust), uses a [Simple Matching coefficient](https://en.wikipedia.org/wiki/Simple_matching_coefficient) (which gives the same weight to matching absences than to matching presences) for the calculation of the dissimilarity matrix, and [UPGMA - Unweighted Pair-Groups Method Average](https://en.wikipedia.org/wiki/UPGMA) for the clustering.
+More about hierarchical clustering [here](http://www.alanfielding.co.uk/multivar/ca.htm), with helpful explanation and examples.
