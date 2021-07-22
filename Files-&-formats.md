@@ -191,5 +191,4 @@ In the case you have a graph dataset as GFA, Graph can be linearized in a compat
 
 # Newick tree - .nwk, .tree ...
 
-See more about this format on the [dedicated wikipedia page](https://en.wikipedia.org/wiki/Newick_format). The genome names used in this file must be exactly the same than those in the [main file](https://github.com/SouthGreenPlatform/panache/wiki/Files-&-formats#pangenome-file---tsv-pav-).
-(More Coming Soon)
+Information of phylogeny can be added to Panache by uploading a newick file with the **.nwk** extension (*.tree and . txt extensions have been added as valid since v1.0.0*). See more about this format on the [dedicated wikipedia page](https://en.wikipedia.org/wiki/Newick_format). The genome names used in this file must be exactly the same than those in the [main file](https://github.com/SouthGreenPlatform/panache/wiki/Files-&-formats#pangenome-file---tsv-pav-).
