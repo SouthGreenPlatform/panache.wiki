@@ -1,5 +1,7 @@
 ![Numbered overview of features available within Panache](images/FullView_small.png?raw=true "Numbered overview of functionalities")
 
+**NEW** For its first official release, Panache now introduces genome sorting options. [Check it out](https://github.com/SouthGreenPlatform/panache/wiki/Sorting-options)!
+
 - [1 - File Loaders](#1---file-loaders)
 - [2 - Choice of Chromosome](#2---choice-of-chromosome)
 - [3 - Core Genome Threshold](#3---core-genome-threshold)
