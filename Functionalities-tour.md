@@ -45,6 +45,8 @@ Coordinates of areas matching these criterias are stored and, explorable using t
 
 ![Snapshot of Hollow Areas in banana](images/HollowAreas_small_withArrows.png?raw=true "Exemple of Hollow areas")
 
+Note: for performance reasons, the calculations are now running only when the HAF is open, and will not be run if it is collapsed in the option panel.
+
 # 6 - Navigation Miniature
 
 ![Snapshot of the miniature displayed to summarize data and navigate through a chromosome](images/Miniature_small.png?raw=true "Miniature used to navigate")
