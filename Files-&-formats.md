@@ -175,7 +175,7 @@ will have the same display than
 | 0                 | 0     | 0            |
 | 0                 | 0     | UK           |
 
-**CAUTION : In this current configuration blocks marked as `UK`, `NA` or other will be counted as a presence.**
+**CAUTION : In this current configuration blocks marked as `UK`, `NA` or any other string will be counted as a presence.**
 
 </p>
 </details>
