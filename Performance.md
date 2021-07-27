@@ -6,7 +6,8 @@ To be more precise, we ran tests with simulated datasets of various sizes (numbe
 
 From our tests, Panache was proved to be functional with about 300 individuals displaying 2000 blocks by chromosome (~15Mb) or 163 rice genome with 2983 blocks by chromosome (~13Mb). It seems to have its loading limit at ~16Mb, future developments will address this issue.
 
-Find below an array of the tests carried for various sizes of files, with time expressed in milliseconds:
+<details><summary>Find below an array of the tests carried for various sizes of files (size in Mb, time in ms)...</summary>
+<p>
 
 | Displayed |        FileName         | NbOfGenomes | NbOfChrom | MedianNbOfBlocksPerChrom | FileSize | TimeForLoading | TimeForParsing | TimeForGrouping | TimeForStorage |
 |:---------:|-------------------------|------------:|----------:|-------------------------:|---------:|---------------:|--------------:|----------------:|---------------:|
@@ -28,11 +29,16 @@ Find below an array of the tests carried for various sizes of files, with time e
 |     y     | fake370G_10C_2000B.tsv  |          370|         10|                      2000|     15088|            30|          11601|              143|           80669|
 |           | fake310G_13C_2000B.tsv  |          310|         13|                      2000|     16572|            34|          22437|              420|              NA|
 
-
+</details></p>
 
 # Display management
 
-From a representation point of view, there is no maximum number of genomes since only a small portion of the Presence/Absence matrix is visible at any given time, focusing on the summary information tracks that will always be visible. Actually, the amount of blocks visible at any moment is depending on the zoom level, and users screen size. The zoom level defines a range of values for how much space a nucleotide should take in pixel, with a min and max values calculated with the following equation:
+From a representation point of view, there is no maximum number of genomes since only a small portion of the Presence/Absence matrix is visible at any given time, focusing on the summary information tracks that will always be visible. Actually, the amount of blocks visible at any moment is depending on the zoom level, and users screen size. We compute a 'nucleotide-to-pixel' ratio, so that between 10 and 200 pangenomic blocks can be seen at once.
+
+<details><summary>More about the calculation of the zoom level here...</summary>
+<p>
+
+The zoom level defines a range of values for how much space a nucleotide should take in pixel, with a min and max values calculated with the following equation:
 
 `minNtWidthInPixel = (displayWindowWidth * nbOfBlocksInCurrentChrom) / (maxNbOfBlocksToDisplay * lastNtOfChrom)`
 
@@ -44,3 +50,5 @@ With
 * lastNtOfChrom: the last nucleotidic coordinate of the panchromosome currently being displayed
 
 Zoom values are therefore linked to the mean width of the pangenomic blocks, and adapted to the screen size so that a certain amount of blocks is visible. This amount may be exceeded or not reached depending on the distribution of blocks locally. The minNbOfBlocksToDisplay and maxNbOfBlocksToDisplay are arbitrarily set at 10 and 200 respectively. The default zoom value is calculated as the mean of minNtWidthInPixel and maxNtWidthInPixel. We chose to limit the max number of features visible at any time for performance, as displaying many SVGs at once is resource consuming.
+
+</details></p>
