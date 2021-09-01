@@ -1,0 +1,56 @@
+Some of you may need additional guidelines for installing Panache, here is a complement to what is already in the ReadMe.
+
+# Run Panache as a Docker container
+
+Make sure you are using your IP in `nginx.conf` if you wish to make Panache available to other people. `"localhost"` can be used if you only need it on your personal machine.
+
+In rare cases an `Invalid Host header` error can show up when running the container and trying to access the web page. This can be bypassed by adding `disableHostCheck: true` in a `vue.config.js` file at the root (which tells npm wich port and IP to use, 0.0.0.0 being `localhost`). See an example below:
+![Content of a vue.config.js file set to disable host check](images/Guidelines_vueConfigDisableHost.png?raw=true "vue.config.js with an additional line to disable the host check")
+
+# Serve Panache with production files
+
+If you wish to use another web server directly with the production version of files instead, here are the steps to follow to create them:
+```bash
+npm install
+npm install @vue/cli
+npm run build             #Creates the production version files
+```
+
+The production files will be gathered into a new directory called `dist`, ready to be served.
+
+You are likely to have problem with the paths to the different files in the newly created `index.js`, which may not have the right root for them. You may for example see `/css` and `/js` instead of `css/` and `js/`.
+You may also want to modify this line --> `{path:"/ ",name:"Panache",component:xe["default"]}` <-- in `js/app.{randomID}.js`, replacing the root with the directory containing the files to serve. For example, if the subpath hosting the server is called 'bananache' you should write `{path:"/bananache/",name:"Panache",component:xe["default"]}` instead. Kudos to Philipp Bayer for finding this one.
+We are looking for ways to correct this behaviour induced by npm.
+
+## Use Panache with pre-loaded files
+
+If your goal is to set an instance of Panache that runs with only one set of files, you can use a dedicated version which does not offer the possibility to upload files but works from pre-formatted files instead. Our [Banana Genome Hub](https://banana-genome-hub.southgreen.fr/content/panache) version works this way, and is based on the alternative [bananaGenomeHub](https://github.com/SouthGreenPlatform/panache/tree/bananaGenomeHub) branch. Note: as of 1st September 2021 the main branch is ahead of bananaGenomeHub, new changes will be cascaded soon.
+
+Here you'll wish...
+1. To pre format your dataset into a json format
+2. To preset the store according to these json
+
+### Pre-format the datasets
+
+Unfortunately there is no script to pre-format your dataset, yet.
+
+A quick and dirty solution for this however is simply to run the default version of Panache, upload the desired files, and have them printed back as JSON once they are added to the store (ie. once they are fully loaded, parsed and formated into something usable by Panache). If you wish to try it at home I would advise to add the following to the default version:
+
+... within `PavFileParser.js`:
+1. Look for `'parseDataToJson(loadedFile)'`, which is the method for the event doing the parsing and sending the new object to the store.
+2. Right before or after `this.updatePavData(chromGroupedData)` which will send the formated object to the store, you can extract the desired JSON
+3. One way of doing so is by console.logging this object as a JSON with `console.log(JSON.stringify(chromGroupedData));`:
+![Rewriting the default version of Panache in order to have pre-formatted files](images/Guidelines_JSONifyChromData.png?raw=true "Block of code with an additional line to extract the formatted dataset as JSON")
+
+... within `GffFileParser.js`, similarly:
+1. Look for `'parseGffToAnnotationObjects: async function(gffFile)'`
+2. Right before or after `this.updateAnnotationData(groupedAnnot)` extract your JSON
+3. You can write `console.log(JSON.stringify(groupedAnnot));`:
+![Rewriting the default version of Panache in order to have pre-formatted files](images/Guidelines_JSONifyGffData.png?raw=true "Block of code with an additional line to extract the formatted dataset as JSON")
+
+... then run Panache, upload the default files within the web app, copy-paste the JSONs from the console into actual files, and voilà!
+
+### Preset the store
+Using the [bananaGenomeHub](https://github.com/SouthGreenPlatform/panache/tree/bananaGenomeHub) branch as a basis, you will have to modify LocalFilter.vue with the information from your dataset in order to override the data sent to store when the app is mounted.
+
+STILL IN PROGRESS
