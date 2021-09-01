@@ -5,6 +5,7 @@ Some of you may need additional guidelines for installing Panache, here is a com
 Make sure you are using your IP in `nginx.conf` if you wish to make Panache available to other people. `"localhost"` can be used if you only need it on your personal machine.
 
 In rare cases an `Invalid Host header` error can show up when running the container and trying to access the web page. This can be bypassed by adding `disableHostCheck: true` in a `vue.config.js` file at the root (which tells npm wich port and IP to use, 0.0.0.0 being `localhost`). See an example below:
+
 ![Content of a vue.config.js file set to disable host check](images/Guidelines_vueConfigDisableHost.png?raw=true "vue.config.js with an additional line to disable the host check")
 
 # Serve Panache with production files
@@ -40,18 +41,21 @@ A quick and dirty solution for this however is simply to run the default version
 1. Look for `'parseDataToJson(loadedFile)'`, which is the method for the event doing the parsing and sending the new object to the store.
 2. Right before or after `this.updatePavData(chromGroupedData)` which will send the formated object to the store, you can extract the desired JSON
 3. One way of doing so is by console.logging this object as a JSON with `console.log(JSON.stringify(chromGroupedData));`:
+
 ![Rewriting the default version of Panache in order to have pre-formatted files](images/Guidelines_JSONifyChromData.png?raw=true "Block of code with an additional line to extract the formatted dataset as JSON")
 
 ... within `GffFileParser.js`, similarly:
 1. Look for `'parseGffToAnnotationObjects: async function(gffFile)'`
 2. Right before or after `this.updateAnnotationData(groupedAnnot)` extract your JSON
 3. You can write `console.log(JSON.stringify(groupedAnnot));`:
+
 ![Rewriting the default version of Panache in order to have pre-formatted files](images/Guidelines_JSONifyGffData.png?raw=true "Block of code with an additional line to extract the formatted dataset as JSON")
 
 ... then run Panache, upload the default files within the web app, copy-paste the JSONs from the console into actual files, and voilà!
 
 ## Preset the store
 Using the [bananaGenomeHub](https://github.com/SouthGreenPlatform/panache/tree/bananaGenomeHub) branch as a basis, you will have to modify LocalFilter.vue with the information from your dataset in order to override the data sent to store when the app is mounted. You can follow the example made for the Banana Genome Hub as shown below:
+
 ![Overriding the information sent to the store is possible once LocalFilter.vue is mounted](images/Guidelines_updateData.png?raw=true "Block of code with properties and datasets to send to the store")
 Especially, you will want to use:
 `updateChromNames` to replace the list of chromosome names,
