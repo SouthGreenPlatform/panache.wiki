@@ -59,9 +59,13 @@ Using the [bananaGenomeHub](https://github.com/SouthGreenPlatform/panache/tree/b
 ![Overriding the information sent to the store is possible once LocalFilter.vue is mounted](images/Guidelines_updateData.png?raw=true "Block of code with properties and datasets to send to the store")
 
 Especially, you will want to use:
+
 `updateChromNames` to replace the list of chromosome names,
+
 `updateSelectedChrom` to target from this list the chromosome that should be displayed by default,
+
 `updateGenomesInDisplay` to list the genome names **in the same order they appeared within the original pangenome file**
+
 `pavDataPromise` and `gffDataPromise` to store your pre-formatted [presence absence matrix](https://github.com/SouthGreenPlatform/panache/wiki/Files-&-formats#pangenome-file---tsv-pav-) and [gff](https://github.com/SouthGreenPlatform/panache/wiki/Files-&-formats#functional-annotation-file---gff) files, respectively.
 
 Once everything is set, you can run your server with one of the two solution detailed earlier, and try your very own version of Panache.
