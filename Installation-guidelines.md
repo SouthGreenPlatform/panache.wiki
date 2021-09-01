@@ -22,7 +22,7 @@ You are likely to have problem with the paths to the different files in the newl
 You may also want to modify this line --> `{path:"/ ",name:"Panache",component:xe["default"]}` <-- in `js/app.{randomID}.js`, replacing the root with the directory containing the files to serve. For example, if the subpath hosting the server is called 'bananache' you should write `{path:"/bananache/",name:"Panache",component:xe["default"]}` instead. Kudos to Philipp Bayer for finding this one.
 We are looking for ways to correct this behaviour induced by npm.
 
-## Use Panache with pre-loaded files
+# Use Panache with pre-loaded files
 
 If your goal is to set an instance of Panache that runs with only one set of files, you can use a dedicated version which does not offer the possibility to upload files but works from pre-formatted files instead. Our [Banana Genome Hub](https://banana-genome-hub.southgreen.fr/content/panache) version works this way, and is based on the alternative [bananaGenomeHub](https://github.com/SouthGreenPlatform/panache/tree/bananaGenomeHub) branch. Note: as of 1st September 2021 the main branch is ahead of bananaGenomeHub, new changes will be cascaded soon.
 
@@ -30,7 +30,7 @@ Here you'll wish...
 1. To pre format your dataset into a json format
 2. To preset the store according to these json
 
-### Pre-format the datasets
+## Pre-format the datasets
 
 Unfortunately there is no script to pre-format your dataset, yet.
 
@@ -50,7 +50,7 @@ A quick and dirty solution for this however is simply to run the default version
 
 ... then run Panache, upload the default files within the web app, copy-paste the JSONs from the console into actual files, and voilà!
 
-### Preset the store
+## Preset the store
 Using the [bananaGenomeHub](https://github.com/SouthGreenPlatform/panache/tree/bananaGenomeHub) branch as a basis, you will have to modify LocalFilter.vue with the information from your dataset in order to override the data sent to store when the app is mounted. You can follow the example made for the Banana Genome Hub as shown below:
 ![Overriding the information sent to the store is possible once LocalFilter.vue is mounted](images/Guidelines_updateData.png?raw=true "Block of code with properties and datasets to send to the store")
 Especially, you will want to use:
@@ -59,7 +59,7 @@ Especially, you will want to use:
 `updateGenomesInDisplay` to list the genome names *in the same order they appeared within the original pangenome file*
 `pavDataPromise` and `gffDataPromise` to store your pre-formatted [presence absence matrix](https://github.com/SouthGreenPlatform/panache/wiki/Files-&-formats#pangenome-file---tsv-pav-) and [gff](https://github.com/SouthGreenPlatform/panache/wiki/Files-&-formats#functional-annotation-file---gff) files, respectively.
 
-Once everything is set, you can run the command as explained here, and try your very own version of Panache.
+Once everything is set, you can run your server with one of the two solution detailed earlier, and try your very own version of Panache.
 Please note that while actively supported, the bananaGenomeHub branch of Panache is not the main one and may be updated less frequently.
 
 Moreover, feel free to raise any concern you may have while using Panache as it can help us improve this documentation for future users.
