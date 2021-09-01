@@ -57,10 +57,11 @@ A quick and dirty solution for this however is simply to run the default version
 Using the [bananaGenomeHub](https://github.com/SouthGreenPlatform/panache/tree/bananaGenomeHub) branch as a basis, you will have to modify LocalFilter.vue with the information from your dataset in order to override the data sent to store when the app is mounted. You can follow the example made for the Banana Genome Hub as shown below:
 
 ![Overriding the information sent to the store is possible once LocalFilter.vue is mounted](images/Guidelines_updateData.png?raw=true "Block of code with properties and datasets to send to the store")
+
 Especially, you will want to use:
 `updateChromNames` to replace the list of chromosome names,
 `updateSelectedChrom` to target from this list the chromosome that should be displayed by default,
-`updateGenomesInDisplay` to list the genome names *in the same order they appeared within the original pangenome file*
+`updateGenomesInDisplay` to list the genome names **in the same order they appeared within the original pangenome file**
 `pavDataPromise` and `gffDataPromise` to store your pre-formatted [presence absence matrix](https://github.com/SouthGreenPlatform/panache/wiki/Files-&-formats#pangenome-file---tsv-pav-) and [gff](https://github.com/SouthGreenPlatform/panache/wiki/Files-&-formats#functional-annotation-file---gff) files, respectively.
 
 Once everything is set, you can run your server with one of the two solution detailed earlier, and try your very own version of Panache.
