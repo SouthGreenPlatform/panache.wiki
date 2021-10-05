@@ -19,9 +19,25 @@ npm run build             #Creates the production version files
 
 The production files will be gathered into a new directory called `dist`, ready to be served.
 
-You are likely to have problem with the paths to the different files in the newly created `index.js`, which may not have the right root for them. You may for example see `/css` and `/js` instead of `css/` and `js/`.
-You may also want to modify this line --> `{path:"/ ",name:"Panache",component:xe["default"]}` <-- in `js/app.{randomID}.js`, replacing the root with the directory containing the files to serve. For example, if the subpath hosting the server is called 'bananache' you should write `{path:"/bananache/",name:"Panache",component:xe["default"]}` instead. Kudos to Philipp Bayer for finding this one.
-We are looking for ways to correct this behaviour induced by npm.
+You are likely to have problems with the paths to the different files in the newly created `index.js`, which may not have the right root for them. This is because the main path inferred by Vue by default may not match yours if it is in subfolders.
+
+EDIT: This should be easily corrected by adding your desired root within the file `vue.config.js`, using `publicPath`. Check out [Vue's docs](https://cli.vuejs.org/config/#publicpath) for more details. Below is an exemple of vue.config.js:
+```js
+module.exports = {
+  publicPath : "/test/panache/",   // <-- The app will be served from the subfolder /test/panache/
+  configureWebpack: {              // <-- General configuration properties for deployment
+    devServer: {
+      port: 8080,
+      host: '0.0.0.0',
+      disableHostCheck: true,
+    }
+  }
+}
+```
+Former, deprecated workaround:
+> You may for example see `/css` and `/js` instead of `css/` and `js/`.
+> You may also want to modify this line --> `{path:"/ ",name:"Panache",component:xe["default"]}` <-- in `js/app.{randomID}.js`, replacing the root with the directory containing the files to serve. For example, if the subpath hosting the server is called 'bananache' you should write `{path:"/bananache/",name:"Panache",component:xe["default"]}` instead. Kudos to Philipp Bayer for finding this one.
+> We are looking for ways to correct this behaviour induced by npm.
 
 # Use Panache with pre-loaded files
 
