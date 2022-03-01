@@ -53,14 +53,14 @@ Unfortunately there is no script to pre-format your dataset, yet.
 
 A quick and dirty solution for this however is simply to run the default version of Panache, upload the desired files, and have them printed back as JSON once they are added to the store (ie. once they are fully loaded, parsed and formated into something usable by Panache). If you wish to try it at home I would advise to add the following to the default version:
 
-... within `PavFileParser.js`:
+... within `PavFileParser.vue`:
 1. Look for `'parseDataToJson(loadedFile)'`, which is the method for the event doing the parsing and sending the new object to the store.
 2. Right before or after `this.updatePavData(chromGroupedData)` which will send the formated object to the store, you can extract the desired JSON
 3. One way of doing so is by console.logging this object as a JSON with `console.log(JSON.stringify(chromGroupedData));`:
 
 ![Rewriting the default version of Panache in order to have pre-formatted files](images/Guidelines_JSONifyChromData.png?raw=true "Block of code with an additional line to extract the formatted dataset as JSON")
 
-... within `GffFileParser.js`, similarly:
+... within `GffFileParser.vue`, similarly:
 1. Look for `'parseGffToAnnotationObjects: async function(gffFile)'`
 2. Right before or after `this.updateAnnotationData(groupedAnnot)` extract your JSON
 3. You can write `console.log(JSON.stringify(groupedAnnot));`:
