@@ -49,7 +49,9 @@ Here you'll wish...
 
 ## Pre-format the datasets
 
-Unfortunately there is no script to pre-format your dataset, yet.
+Unfortunately there is no script to pre-format your dataset, yet. We propose two alternatives: copy json from the console, or directly load it as dedicated files (might work better for big files).
+
+### Extract JSONs from the console
 
 A quick and dirty solution for this however is simply to run the default version of Panache, upload the desired files, and have them printed back as JSON once they are added to the store (ie. once they are fully loaded, parsed and formated into something usable by Panache). If you wish to try it at home I would advise to add the following to the default version:
 
@@ -67,9 +69,11 @@ A quick and dirty solution for this however is simply to run the default version
 
 ![Rewriting the default version of Panache in order to have pre-formatted files](images/Guidelines_JSONifyGffData.png?raw=true "Block of code with an additional line to extract the formatted dataset as JSON")
 
-... then run Panache, upload the default files within the web app, copy-paste the JSONs from the console into actual files, and voilà!
+... then run Panache, upload both default files within the web app (Pav file, then gff file by clicking the `+` button to show additional upload options), copy-paste the JSONs from the console into actual files, and voilà!
 
 **DISCLAIMER**: This solution may not work for biggest files, below is an alternative "unholy solution" proposed by [Philipp Bayer](https://github.com/philippbayer) that would directly download the JSON without having to print to the console:
+
+### Download JSONs by modifying the production files
 
 > I put this piece of code into the `js/app.{randomID}.js` directly around `this.updatePavData(chromGroupedData)` and `this.updateAnnotationData(groupedAnnot)` as indicated:
 > ```javascript
