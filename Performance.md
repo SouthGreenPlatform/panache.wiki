@@ -6,7 +6,7 @@ To be more precise, we ran tests with simulated datasets of various sizes (numbe
 
 From our tests, Panache was proved to be functional with about 300 individuals displaying 2000 blocks by chromosome (~15Mb) or 163 rice genome with 2983 blocks by chromosome (~13Mb). It seems to have its loading limit at ~16Mb, future developments will address this issue.
 
-<details><summary>Find below an array of the tests carried for various sizes of files (size in Mb, time in ms)...</summary>
+<details><summary>Find below an array of the tests carried for various sizes of files (size in KB, time in ms)...</summary>
 <p>
 
 | Displayed |        FileName         | NbOfGenomes | NbOfChrom | MedianNbOfBlocksPerChrom | FileSize | TimeForLoading | TimeForParsing | TimeForGrouping | TimeForStorage |
