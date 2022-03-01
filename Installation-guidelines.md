@@ -69,6 +69,25 @@ A quick and dirty solution for this however is simply to run the default version
 
 ... then run Panache, upload the default files within the web app, copy-paste the JSONs from the console into actual files, and voilà!
 
+**DISCLAIMER**: This solution may not work for biggest files, below is an alternative "unholy solution" proposed by [Philipp Bayer](https://github.com/philippbayer) that would directly download the JSON without having to print to the console:
+
+> I put this piece of code into the `js/app.{randomID}.js` directly around `this.updatePavData(chromGroupedData)` and `this.updateAnnotationData(groupedAnnot)` as indicated:
+> ```javascript
+> const jsonStr = JSON.stringify(c);
+> const filename='data.json';
+> let element = document.createElement('a');
+> element.setAttribute('href', 'data:text/plain;charset=utf-8,' + encodeURIComponent(jsonStr));
+> element.setAttribute('download', filename);
+> element.style.display = 'none';
+> document.body.appendChild(element);
+> element.click();
+> document.body.removeChild(element);
+> ```
+> (or `JSON.stringify(u)` for the gene annotation)
+> That makes a fake link and downloads the data directly. \[...\]
+> Right-click and copy from the console would cause my Firefox to crash with a 100Mb json file.
+As a reminder, `js/app.{randomID}.js` is a file located in the `dist` folder after running `npm run build`. The script might have to be one one line.
+
 ## Preset the store
 Using the [bananaGenomeHub](https://github.com/SouthGreenPlatform/panache/tree/bananaGenomeHub) branch as a basis, you will have to modify LocalFilter.vue with the information from your dataset in order to override the data sent to store when the app is mounted. You can follow the example made for the Banana Genome Hub as shown below:
 
