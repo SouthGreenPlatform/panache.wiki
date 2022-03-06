@@ -183,7 +183,12 @@ will have the same display than
 # Functional annotation file - .gff
 
 Once a presence absence file is loaded, one may add a companion file of annotations in [GFF3 format](https://m.ensembl.org/info/website/upload/gff3.html), provided that both files are based on the same linear coordinate system.
-Panache only considers features labelled as ‘gene’ in the gff3 for parsing, and the information of start and stop positions of the genes and exons are kept to build “[Annotation Cards](https://github.com/SouthGreenPlatform/panache/wiki/Functionalities-tour#annotation-cards)” (tooltips grouping information of strand, exons and functions if any), available for query on the [annotation track](https://github.com/SouthGreenPlatform/panache/wiki/Functionalities-tour#7---annotation-cards). Functional annotations are expected in the attribute column, with the keyword ‘Note’.
+
+*DISCLAIMER*: In gff files, the last column (for attribute) can use different keywords. Panache uses...
+- `Name` for extracting the gene names, and not `ID`
+- `Note` for the functionnal annotation 
+
+Panache only considers features labelled as ‘gene’ in the gff3 for parsing, and the information of start and stop positions of the genes and exons are kept to build “[Annotation Cards](https://github.com/SouthGreenPlatform/panache/wiki/Functionalities-tour#annotation-cards)” (tooltips grouping information of strand, exons and functions if any), available for query on the [annotation track](https://github.com/SouthGreenPlatform/panache/wiki/Functionalities-tour#7---annotation-cards).
 
 # Pangenome Graph
 
