@@ -184,7 +184,7 @@ will have the same display than
 
 Once a presence absence file is loaded, one may add a companion file of annotations in [GFF3 format](https://m.ensembl.org/info/website/upload/gff3.html), provided that both files are based on the same linear coordinate system.
 
-*DISCLAIMER*: In gff files, the last column (for attribute) can use different keywords. Panache uses...
+**DISCLAIMER**: In gff files, the last column (for attribute) can use different keywords. Panache uses...
 - `Name` for extracting the gene names, and not `ID`
 - `Note` for the functionnal annotation 
 
