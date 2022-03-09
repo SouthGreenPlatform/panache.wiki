@@ -93,7 +93,7 @@ A quick and dirty solution for this however is simply to run the default version
 As a reminder, `js/app.{randomID}.js` is a file located in the `dist` folder after running `npm run build`. The script might have to be one one line.
 
 ## Preset the store
-Using the [bananaGenomeHub](https://github.com/SouthGreenPlatform/panache/tree/bananaGenomeHub) branch as a basis, you will have to modify LocalFilter.vue with the information from your dataset in order to override the data sent to store when the app is mounted. You can follow the example made for the Banana Genome Hub as shown below:
+Using the [bananaGenomeHub](https://github.com/SouthGreenPlatform/panache/tree/bananaGenomeHub) branch as a basis, you will have to modify `LocalFilter.vue` with the information from your dataset in order to override the data sent to store when the app is mounted. You can follow the example made for the Banana Genome Hub as shown below:
 
 ![Overriding the information sent to the store is possible once LocalFilter.vue is mounted](images/Guidelines_updateData.png?raw=true "Block of code with properties and datasets to send to the store")
 
