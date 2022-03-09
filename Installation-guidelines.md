@@ -51,7 +51,34 @@ Here you'll wish...
 
 Unfortunately there is no script to pre-format your dataset, yet. We propose two alternatives: copy json from the console, or directly load it as dedicated files (might work better for big files).
 
-### A. Extract JSONs from the console
+### A. Use the conversion script (recommended)
+
+A conversion script is now available within the companionScript folder. Use `vanillaFiles2JsonConverter.py` with the files you would like to preformat into JSONs. It replaces existing solutions (see below) with a faster and safer method that you can run on your machine without depending on your browser's performance.
+
+It can be used to produced a json file for your BED-like presence absence matrix, and the corresponding gff3 file. Standard output includes progress bars and list of CHROMOSOME_NAMES and GENOME_NAMES that are needed [for the store](https://github.com/SouthGreenPlatform/panache/wiki/Installation-guidelines#preset-the-store).
+
+The script is to be used with python3.6+, and uses the following parameters:
+
+```bash
+usage: vanillaFiles2JsonConverter.py pavName [-h] [--gffName GFFNAME] [--outPav OUTPAV] [--outGff OUTGFF]
+
+positional arguments:
+  pavName            BED-like file built for Panache that should be converted
+                     into JSON format
+
+optional arguments:
+  -h, --help         show this help message and exit
+  --gffName GFFNAME  If available, an additional gff file to convert alongside
+                     the main pav file into JSON format
+  --outPav OUTPAV    Output name for the formatted pav file. '.json' extension
+                     will be added automatically. Default name is the same
+                     than the input name.
+  --outGff OUTGFF    Output name for the formatted gff file. '.json' extension
+                     will be added automatically. Default name is the same
+                     than the input name.
+```
+
+### B. Extract JSONs from the console
 
 A quick and dirty solution for this however is simply to run the default version of Panache, upload the desired files, and have them printed back as JSON once they are added to the store (ie. once they are fully loaded, parsed and formated into something usable by Panache). If you wish to try it at home I would advise to add the following to the default version:
 
@@ -73,7 +100,7 @@ A quick and dirty solution for this however is simply to run the default version
 
 **DISCLAIMER**: This solution may not work for biggest files, below is an alternative "unholy solution" proposed by [Philipp Bayer](https://github.com/philippbayer) that would directly download the JSON without having to print to the console:
 
-### B. Download JSONs by modifying the production files
+### C. Download JSONs by modifying the production files
 
 > I put this piece of code into the `js/app.{randomID}.js` directly around `this.updatePavData(chromGroupedData)` and `this.updateAnnotationData(groupedAnnot)` as indicated:
 > ```javascript
