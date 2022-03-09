@@ -1,4 +1,4 @@
-DISCLAIMER: This page details the base formats used by panache. If you wish to preformat your files into JSONs to set your own version of Panache with preloaded files, check the [installation guideline](https://github.com/SouthGreenPlatform/panache/wiki/Installation-guidelines#preset-the-store).
+**DISCLAIMER**: This page details the base formats used by panache. If you wish to preformat your files into JSONs to set your own version of Panache with preloaded files, check the [installation guideline](https://github.com/SouthGreenPlatform/panache/wiki/Installation-guidelines#preset-the-store).
 
 Here you will find what are the requested and optional files taken into account by Panache, as well as information on how to format them.
 
