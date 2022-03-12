@@ -188,7 +188,7 @@ Especially, you will want to use:
 
 `updateSelectedChrom` to target from this list the chromosome that should be displayed by default,
 
-`updatePhylogenyTree` to store the list of genome names ** IN THE ORDER OF THEIR APPEARANCE WITHIN THE NEWICK STRING **,
+`updatePhylogenyTree` to store the list of genome names **IN THE ORDER OF THEIR APPEARANCE WITHIN THE NEWICK STRING**,
 
 `updatePhylogenyString` to store the newick string used to create the phylogenetic tree for your data.
 
