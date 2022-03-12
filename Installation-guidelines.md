@@ -122,7 +122,55 @@ As a reminder, `js/app.{randomID}.js` is a file located in the `dist` folder aft
 ## Preset the store
 Using the [bananaGenomeHub](https://github.com/SouthGreenPlatform/panache/tree/bananaGenomeHub) branch as a basis, you will have to modify `LocalFilter.vue` with the information from your dataset in order to override the data sent to store when the app is mounted. You can follow the example made for the Banana Genome Hub as shown below:
 
-![Overriding the information sent to the store is possible once LocalFilter.vue is mounted](images/Guidelines_updateData.png?raw=true "Block of code with properties and datasets to send to the store")
+```javascript
+async updateBananaData() {
+
+  //Enable loadingSpinner in Panache view
+  this.updateDisplayLoadingStatus();
+
+  //Send parameters not directly extracted from the data files
+  this.updateChromNames([
+    'chr01', 'chr02', 'chr03', 'chr04', 'chr05', 'chr06', 'chr07', 'chr08',
+    'chr09', 'chr10', 'chr11', 'chrUn_random'
+    ]);
+  this.updateGenomesInDisplay([
+    'Bile', 'BSK30', 'Calcutta', 'Ensete01', 'EnseteBedadit', 'EnseteDerea',
+    'FHIA', 'Itinerans', 'Kole', 'Lidi', 'MasKirana', 'Pahang', 'PKW',
+    'Tanduk', 'TongkatLangitMaluku'
+  ]);
+  this.updateGenomesInDisplaySave([
+    'Bile', 'BSK30', 'Calcutta', 'Ensete01', 'EnseteBedadit', 'EnseteDerea',
+    'FHIA', 'Itinerans', 'Kole', 'Lidi', 'MasKirana', 'Pahang', 'PKW',
+    'Tanduk', 'TongkatLangitMaluku'
+  ]);
+
+  //Send datasets to store
+  let pavDataPromise = d3.json('./bananachePAV_preformatted.json');
+  let gffDataPromise = d3.json('./bananacheGFF_preformatted.json');
+
+  let [pavData, gffData] = await Promise.all( [pavDataPromise, gffDataPromise] );
+
+  //Section dedicated to sending the pav updates to the store
+  this.updateFullChromData(pavData);
+  this.updateSelectedChrom('chr01');
+  this.updateFileLoaded(true);
+  console.log('PAV FILE HAS BEEN LOADED AND CHROMDATA IS SET')
+
+  //Section dedicated to sending the gff updates to the store
+  this.updateFullGffData(gffData);
+  this.updateIsGffUploadedTRUE();
+  this.pushSortModeInSortChoice('Gene presence status'); // Add the choice to sort by gene presence status with a search bar
+
+  //Section dedicated to the newick phylogeny sent to the store
+  this.updatePhylogenyTree(["Ensete01", "EnseteDerea", "EnseteBedadit", "TongkatLangitMaluku", "Itinerans", "PKW", "FHIA", "Bile", "Tanduk", "Kole", "MasKirana", "Calcutta", "Lidi", "Pahang", "BSK30"]);
+  this.updatePhylogenyString("((Ensete01,(EnseteDerea,EnseteBedadit)),((TongkatLangitMaluku,(Itinerans,(PKW,(((FHIA,(Bile,Tanduk)),((Kole,MasKirana),(Calcutta,(Lidi,(Pahang,BSK30)))))))))));");
+  this.pushSortModeInSortChoice('Phylogenetic tree'); // Add the choice to sort by phylogenetic tree
+
+  //Disable loadingSpinner in Panache view
+  this.updateDisplayLoadingStatus();
+
+}
+```
 
 Especially, you will want to use:
 
