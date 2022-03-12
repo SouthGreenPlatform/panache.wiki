@@ -162,7 +162,11 @@ async updateBananaData() {
   this.pushSortModeInSortChoice('Gene presence status'); // Add the choice to sort by gene presence status with a search bar
 
   //Section dedicated to the newick phylogeny sent to the store
-  this.updatePhylogenyTree(["Ensete01", "EnseteDerea", "EnseteBedadit", "TongkatLangitMaluku", "Itinerans", "PKW", "FHIA", "Bile", "Tanduk", "Kole", "MasKirana", "Calcutta", "Lidi", "Pahang", "BSK30"]);
+  this.updatePhylogenyTree([
+    "Ensete01", "EnseteDerea", "EnseteBedadit", "TongkatLangitMaluku",
+    "Itinerans", "PKW", "FHIA", "Bile", "Tanduk", "Kole", "MasKirana",
+    "Calcutta", "Lidi", "Pahang", "BSK30"
+  ]);
   this.updatePhylogenyString("((Ensete01,(EnseteDerea,EnseteBedadit)),((TongkatLangitMaluku,(Itinerans,(PKW,(((FHIA,(Bile,Tanduk)),((Kole,MasKirana),(Calcutta,(Lidi,(Pahang,BSK30)))))))))));");
   this.pushSortModeInSortChoice('Phylogenetic tree'); // Add the choice to sort by phylogenetic tree
 
