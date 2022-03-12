@@ -162,12 +162,11 @@ async updateBananaData() {
   this.pushSortModeInSortChoice('Gene presence status'); // Add the choice to sort by gene presence status with a search bar
 
   //Section dedicated to the newick phylogeny sent to the store
-  this.updatePhylogenyTree([
-    "Ensete01", "EnseteDerea", "EnseteBedadit", "TongkatLangitMaluku",
-    "Itinerans", "PKW", "FHIA", "Bile", "Tanduk", "Kole", "MasKirana",
-    "Calcutta", "Lidi", "Pahang", "BSK30"
-  ]);
-  this.updatePhylogenyString("((Ensete01,(EnseteDerea,EnseteBedadit)),((TongkatLangitMaluku,(Itinerans,(PKW,(((FHIA,(Bile,Tanduk)),((Kole,MasKirana),(Calcutta,(Lidi,(Pahang,BSK30)))))))))));");
+  let newickStr = '((Ensete01,(EnseteDerea,EnseteBedadit)),((TongkatLangitMaluku,(Itinerans,(PKW,(((FHIA,(Bile,Tanduk)),((Kole,MasKirana),(Calcutta,(Lidi,(Pahang,BSK30)))))))))));';
+  let phyloOrder = this.autoExtractGenoOrderFromNewick(newickStr);
+
+  this.updatePhylogenyTree(phyloOrder);
+  this.updatePhylogenyString(newickStr);
   this.pushSortModeInSortChoice('Phylogenetic tree'); // Add the choice to sort by phylogenetic tree
 
   //Disable loadingSpinner in Panache view
@@ -176,7 +175,7 @@ async updateBananaData() {
 }
 ```
 
-Especially, you will want to use:
+Especially, you will want to update the values sent to:
 
 `updateChromNames` to replace the list of chromosome names,
 
@@ -188,9 +187,7 @@ Especially, you will want to use:
 
 `updateSelectedChrom` to target from this list the chromosome that should be displayed by default,
 
-`updatePhylogenyTree` to store the list of genome names **IN THE ORDER OF THEIR APPEARANCE WITHIN THE NEWICK STRING**,
-
-`updatePhylogenyString` to store the newick string used to create the phylogenetic tree for your data.
+`newickStr` to store the newick string used to create the phylogenetic tree for your data.
 
 Once everything is set, you can run your server with one of the two solution detailed earlier, and try your very own version of Panache.
 Please note that while actively supported, the bananaGenomeHub branch of Panache is not the main one and may be updated less frequently.
