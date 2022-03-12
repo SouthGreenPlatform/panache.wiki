@@ -180,11 +180,17 @@ Especially, you will want to use:
 
 `updateChromNames` to replace the list of chromosome names,
 
+`updateGenomesInDisplay` to list the genome names **in the same order they appeared within the original pangenome file**,
+
+`updateGenomesInDisplaySave` with the same info to store the original sorting order,
+
+`pavDataPromise` and `gffDataPromise` to store your pre-formatted [presence absence matrix](https://github.com/SouthGreenPlatform/panache/wiki/Files-&-formats#pangenome-file---tsv-pav-) and [gff](https://github.com/SouthGreenPlatform/panache/wiki/Files-&-formats#functional-annotation-file---gff) files, respectively,
+
 `updateSelectedChrom` to target from this list the chromosome that should be displayed by default,
 
-`updateGenomesInDisplay` to list the genome names **in the same order they appeared within the original pangenome file**
+`updatePhylogenyTree` to store the list of genome names ** IN THE ORDER OF THEIR APPEARANCE WITHIN THE NEWICK STRING **,
 
-`pavDataPromise` and `gffDataPromise` to store your pre-formatted [presence absence matrix](https://github.com/SouthGreenPlatform/panache/wiki/Files-&-formats#pangenome-file---tsv-pav-) and [gff](https://github.com/SouthGreenPlatform/panache/wiki/Files-&-formats#functional-annotation-file---gff) files, respectively.
+`updatePhylogenyString` to store the newick string used to create the phylogenetic tree for your data.
 
 Once everything is set, you can run your server with one of the two solution detailed earlier, and try your very own version of Panache.
 Please note that while actively supported, the bananaGenomeHub branch of Panache is not the main one and may be updated less frequently.
